@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+     <link rel="stylesheet" href="{% static 'core/style.css' %}">
+</head>
+<body>
+
+<div class="dashboard">
+    <h1>Customer Dashboard</h1>
+
+    <div class="cards">
+        <div class="card">
+            <h2>Total Customers</h2>
+            <p>{{ customers }}</p>
+        </div>
+
+        <div class="card">
+            <h2>Total Orders</h2>
+            <p>{{ orders }}</p>
+        </div>
+
+        <div class="card">
+            <h2>Total Payments</h2>
+            <p>{{ payments }}</p>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

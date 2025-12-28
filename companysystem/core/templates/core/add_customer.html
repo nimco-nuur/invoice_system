@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Customer</title>
+     <link rel="stylesheet" href="{% static 'core/style.css' %}">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- FORM -->
+    <div class="form-box">
+        <h2>Add Customer</h2>
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="name" placeholder="Customer Name" required>
+            <input type="text" name="phone" placeholder="Phone Number" required>
+            <input type="email" name="email" placeholder="Email (optional)">
+            <button type="submit">Save Customer</button>
+        </form>
+    </div>
+
+    <!-- CUSTOMER LIST -->
+    <div class="list-box">
+        <h2>Customers</h2>
+        <ul>
+            {% for c in customers %}
+                <li>
+                    <strong>{{ c.name }}</strong><br>
+                    {{ c.phone }}
+                </li>
+            {% empty %}
+                <li>No customers yet</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+</div>
+
+</body>
+</html>
